@@ -1,130 +1,207 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Collaborative Student Management System</title>
+  <title>Collaborative Student Management System | AIET</title>
   <style>
-    body { font-family: Arial, sans-serif; background: #f4f6f9; margin: 0; color: #222; }
-    header { background: #1a202c; color: #fff; padding: 20px; text-align: center; }
-    .container { max-width: 850px; margin: 20px auto; padding: 0 15px; }
-    .card { background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 20px; }
-    h2 { color: #0056b3; margin-top: 0; }
-    input, select, button { padding: 10px; margin: 5px 5px 5px 0; border-radius: 5px; border: 1px solid #ccc; }
-    button { background: #28a745; color: white; border: none; cursor: pointer; font-weight: bold; }
-    button:hover { opacity: 0.9; }
-    .btn-danger { background: #dc3545; }
-    .btn-blue { background: #0056b3; }
+    * { box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f2f5; margin: 0; color: #222; }
+    nav { background: #0f172a; color: #fff; padding: 15px 25px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 6px rgba(0,0,0,0.2); }
+    .brand { font-size: 1.2rem; font-weight: bold; color: #38bdf8; }
+    .nav-links { display: flex; gap: 10px; margin-top: 5px; }
+    .nav-btn { background: transparent; color: #e2e8f0; border: none; padding: 8px 14px; border-radius: 5px; cursor: pointer; font-size: 0.95rem; font-weight: 600; }
+    .nav-btn:hover, .nav-btn.active { background: #0284c7; color: #fff; }
+    .container { max-width: 900px; margin: 25px auto; padding: 0 15px; }
+    .page { display: none; }
+    .page.active { display: block; }
+    .card { background: #fff; padding: 24px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); margin-bottom: 20px; }
+    h1, h2 { color: #0f172a; margin-top: 0; }
+    .badge { display: inline-block; background: #e0f2fe; color: #0369a1; padding: 4px 10px; border-radius: 20px; font-size: 0.85rem; font-weight: bold; margin-bottom: 10px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 15px; }
+    .stat-box { background: #f8fafc; border-left: 4px solid #0284c7; padding: 15px; border-radius: 6px; }
+    .stat-box h3 { margin: 0; font-size: 1.8rem; color: #0284c7; }
+    .stat-box p { margin: 5px 0 0; color: #64748b; font-size: 0.9rem; }
+    input, select { padding: 10px; margin: 5px 8px 10px 0; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.95rem; }
+    button.action-btn { background: #16a34a; color: white; border: none; padding: 10px 16px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+    button.action-btn:hover { opacity: 0.9; }
+    .btn-blue { background: #0284c7 !important; padding: 6px 10px !important; font-size: 0.85rem; }
+    .btn-red { background: #dc2626 !important; padding: 6px 10px !important; font-size: 0.85rem; }
     table { width: 100%; border-collapse: collapse; margin-top: 15px; }
-    th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
-    th { background: #1a202c; color: white; }
+    th, td { border-bottom: 1px solid #e2e8f0; padding: 12px 10px; text-align: left; }
+    th { background: #f1f5f9; color: #0f172a; }
+    footer { text-align: center; padding: 20px; color: #64748b; font-size: 0.9rem; }
   </style>
 </head>
 <body>
 
-<header>
-  <h1>Collaborative Student Management System</h1>
-  <p>Dept. of CSE (ICB), AIET Moodbidri | Release v2.0</p>
-</header>
+  <nav>
+    <div class="brand">AIET Student Portal</div>
+    <div class="nav-links">
+      <button class="nav-btn active" onclick="showPage('home', this)">Home</button>
+      <button class="nav-btn" onclick="showPage('students', this)">Students & Attendance</button>
+      <button class="nav-btn" onclick="showPage('calculator', this)">Modules (Python/JS)</button>
+      <button class="nav-btn" onclick="showPage('about', this)">About & Team</button>
+    </div>
+  </nav>
 
-<div class="container">
-  <!-- Section 1: Add Student Record -->
-  <div class="card">
-    <h2>Add Student Record</h2>
-    <input type="text" id="stuName" placeholder="Student Name (e.g., Manya)">
-    <input type="text" id="stuUsn" placeholder="USN (e.g., 4AL25IC026)">
-    <select id="stuStatus">
-      <option value="Present">Present</option>
-      <option value="Absent">Absent</option>
-    </select>
-    <button onclick="addStudent()">+ Add Student</button>
+  <div class="container">
+    <div id="home" class="page active">
+      <div class="card">
+        <span class="badge">VTU • Alva's Institute of Engineering & Technology</span>
+        <h1>Collaborative Student Management System</h1>
+        <p>Welcome to the live web portal for our Version Control & Git Laboratory Mini-Project. Use the navigation bar above to manage student attendance, test arithmetic modules, or view team details.</p>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <h3 id="totalCount">4</h3>
+            <p>Total Registered Students</p>
+          </div>
+          <div class="stat-box" style="border-color: #16a34a;">
+            <h3 id="presentCount" style="color: #16a34a;">4</h3>
+            <p>Students Present Today</p>
+          </div>
+          <div class="stat-box" style="border-color: #7c3aed;">
+            <h3 style="color: #7c3aed;">v2.0</h3>
+            <p>Active Release Tag</p>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Quick Actions</h2>
+        <button class="action-btn" onclick="showPage('students', document.querySelectorAll('.nav-btn')[1])">Manage Student Records →</button>
+        <button class="action-btn btn-blue" style="padding: 10px 16px !important; font-size: 0.95rem;" onclick="showPage('calculator', document.querySelectorAll('.nav-btn')[2])">Open Calculator Modules →</button>
+      </div>
+    </div>
+
+    <div id="students" class="page">
+      <div class="card">
+        <h2>Add New Student</h2>
+        <input type="text" id="stuName" placeholder="Full Name">
+        <input type="text" id="stuUsn" placeholder="USN (e.g., 4AL25IC026)">
+        <select id="stuStatus">
+          <option value="Present">Present</option>
+          <option value="Absent">Absent</option>
+        </select>
+        <button class="action-btn" onclick="addStudent()">+ Add Record</button>
+      </div>
+      <div class="card">
+        <h2>Student Directory & Attendance</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Student Name</th>
+              <th>USN</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="studentTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="calculator" class="page">
+      <div class="card">
+        <span class="badge">Git Lab Arithmetic Modules</span>
+        <h2>Interactive Module Tester</h2>
+        <p>Live browser implementation of our repository's Python modules (<code>addition.py</code>, <code>subtraction.py</code>, and multiplication).</p>
+        <input type="number" id="num1" value="20">
+        <input type="number" id="num2" value="10">
+        <br>
+        <button class="action-btn" onclick="calc('+')">Add (+)</button>
+        <button class="action-btn btn-blue" style="padding: 10px 16px !important; font-size: 0.95rem;" onclick="calc('-')">Subtract (-)</button>
+        <button class="action-btn" style="background: #7c3aed;" onclick="calc('*')">Multiply (*)</button>
+        <h3 style="margin-top: 20px;">Output Result: <span id="calcResult" style="color: #0284c7;">—</span></h3>
+      </div>
+    </div>
+
+    <div id="about" class="page">
+      <div class="card">
+        <h2>Project & Team Details</h2>
+        <p><strong>Institution:</strong> Alva's Institute of Engineering & Technology (AIET), Moodbidri, Karnataka</p>
+        <p><strong>Department:</strong> Computer Science & Engineering (IoT & Cyber Security Including Blockchain Technology)</p>
+        <p><strong>Project Guide:</strong> Prof. Alexander K | <strong>Academic Year:</strong> 2026 – 2027</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Team Member</th>
+              <th>USN</th>
+              <th>Primary Role</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Manya</strong></td><td>4AL25IC026</td><td>Repository Setup</td></tr>
+            <tr><td><strong>Kalpitha</strong></td><td>4AL25IC018</td><td>Module & Sync Lead</td></tr>
+            <tr><td><strong>Vidya</strong></td><td>4AL25IC053</td><td>Core Dev & Deployment</td></tr>
+            <tr><td><strong>Manisha</strong></td><td>4AL25IC024</td><td>Branching & QA</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
   </div>
 
-  <!-- Section 2: Student Records & Attendance Table -->
-  <div class="card">
-    <h2>Student Directory & Attendance</h2>
-    <table>
-      <thead>
-        <tr>
-          <th>Name</th>
-          <th>USN</th>
-          <th>Attendance</th>
-          <th>Action</th>
-        </tr>
-      </thead>
-      <tbody id="studentTable"></tbody>
-    </table>
-  </div>
+  <footer>
+    Collaborative Student Management System • Dept. of CSE (ICB), AIET Moodbidri
+  </footer>
 
-  <!-- Section 3: Your Existing Arithmetic Modules -->
-  <div class="card">
-    <h2>Arithmetic Utility Modules (v1.0)</h2>
-    <input type="number" id="num1" value="20">
-    <input type="number" id="num2" value="10">
-    <button onclick="calc('+')">Add (+)</button>
-    <button onclick="calc('-')">Subtract (-)</button>
-    <button onclick="calc('*')">Multiply (*)</button>
-    <p><strong>Result: <span id="calcResult">—</span></strong></p>
-  </div>
-</div>
+  <script>
+    function showPage(pageId, btn) {
+      var pages = document.querySelectorAll('.page');
+      for (var i = 0; i < pages.length; i++) { pages[i].classList.remove('active'); }
+      var btns = document.querySelectorAll('.nav-btn');
+      for (var j = 0; j < btns.length; j++) { btns[j].classList.remove('active'); }
+      document.getElementById(pageId).classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
 
-<script>
-  // Load saved students or start with your team from Slide 1
-  let students = JSON.parse(localStorage.getItem('aiet_students')) || [
-    { name: 'Manya', usn: '4AL25IC026', status: 'Present' },
-    { name: 'Kalpitha', usn: '4AL25IC018', status: 'Present' },
-    { name: 'Vidya', usn: '4AL25IC053', status: 'Present' },
-    { name: 'Manisha', usn: '4AL25IC024', status: 'Present' }
-  ];
+    var saved = localStorage.getItem('aiet_students_v2');
+    var students = saved ? JSON.parse(saved) : [
+      { name: 'Manya', usn: '4AL25IC026', status: 'Present' },
+      { name: 'Kalpitha', usn: '4AL25IC018', status: 'Present' },
+      { name: 'Vidya', usn: '4AL25IC053', status: 'Present' },
+      { name: 'Manisha', usn: '4AL25IC024', status: 'Present' }
+    ];
 
-  function renderTable() {
-    const tbody = document.getElementById('studentTable');
-    tbody.innerHTML = '';
-    students.forEach((s, index) => {
-      tbody.innerHTML += `
-        <tr>
-          <td>${s.name}</td>
-          <td>${s.usn}</td>
-          <td><strong>${s.status}</strong></td>
-          <td>
-            <button class="btn-blue" onclick="toggleStatus(${index})">Toggle</button>
-            <button class="btn-danger" onclick="deleteStudent(${index})">Delete</button>
-          </td>
-        </tr>`;
-    });
-    localStorage.setItem('aiet_students', JSON.stringify(students));
-  }
+    function renderTable() {
+      var tbody = document.getElementById('studentTable');
+      tbody.innerHTML = '';
+      var present = 0;
+      for (var i = 0; i < students.length; i++) {
+        var s = students[i];
+        if (s.status === 'Present') present++;
+        var color = s.status === 'Present' ? '#16a34a' : '#dc2626';
+        tbody.innerHTML += '<tr><td>' + s.name + '</td><td>' + s.usn + '</td><td style="color:' + color + ';font-weight:bold;">' + s.status + '</td><td><button class="action-btn btn-blue" onclick="toggleStatus(' + i + ')">Switch</button> <button class="action-btn btn-red" onclick="deleteStudent(' + i + ')">Delete</button></td></tr>';
+      }
+      document.getElementById('totalCount').innerText = students.length;
+      document.getElementById('presentCount').innerText = present;
+      localStorage.setItem('aiet_students_v2', JSON.stringify(students));
+    }
 
-  function addStudent() {
-    const name = document.getElementById('stuName').value.trim();
-    const usn = document.getElementById('stuUsn').value.trim();
-    const status = document.getElementById('stuStatus').value;
-    if (!name || !usn) return alert('Please enter both Name and USN');
-    students.push({ name, usn, status });
-    document.getElementById('stuName').value = '';
-    document.getElementById('stuUsn').value = '';
-    renderTable();
-  }
+    function addStudent() {
+      var name = document.getElementById('stuName').value.trim();
+      var usn = document.getElementById('stuUsn').value.trim();
+      var status = document.getElementById('stuStatus').value;
+      if (!name || !usn) { alert('Please enter both Name and USN.'); return; }
+      students.push({ name: name, usn: usn, status: status });
+      document.getElementById('stuName').value = '';
+      document.getElementById('stuUsn').value = '';
+      renderTable();
+    }
 
-  function toggleStatus(index) {
-    students[index].status = students[index].status === 'Present' ? 'Absent' : 'Present';
-    renderTable();
-  }
+    function toggleStatus(index) {
+      students[index].status = students[index].status === 'Present' ? 'Absent' : 'Present';
+      renderTable();
+    }
 
-  function deleteStudent(index) {
-    students.splice(index, 1);
-    renderTable();
-  }
-
-  function calc(op) {
-    const a = parseFloat(document.getElementById('num1').value) || 0;
-    const b = parseFloat(document.getElementById('num2').value) || 0;
-    let res = op === '+' ? a + b : op === '-' ? a - b : a * b;
-    document.getElementById('calcResult').innerText = res;
-  }
-
-  renderTable();
-</script>
-
-</body>
-</html>
+    function deleteStudent(index) {
+      students.splice(index, 1);
+      renderTable();
+}
+function calc(op) {
+var a = parseFloat(document.getElementById('num1').value) || 0;
+var b = parseFloat(document.getElementById('num2').value) || 0;
+var res = op === '+' ? a + b : (op === '-' ? a - b : a * b);
+document.getElementById('calcResult').innerText = res;
+}
+renderTable();
