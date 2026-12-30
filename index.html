@@ -1,140 +1,130 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Student Management System</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collaborative Student Management System</title>
   <style>
-    body {
-      font-family: 'Segoe UI', Arial, sans-serif;
-      background-color: #f4f6f9;
-      color: #222;
-      margin: 0;
-      padding: 0;
-      line-height: 1.6;
-    }
-    header {
-      background-color: #24292e;
-      color: white;
-      padding: 40px 20px;
-      text-align: center;
-    }
-    header h1 {
-      margin: 0 0 10px 0;
-    }
-    header p {
-      margin: 0;
-      color: #d1d5da;
-    }
-    .container {
-      max-width: 800px;
-      margin: 30px auto;
-      padding: 0 20px;
-    }
-    .card {
-      background: white;
-      border-radius: 8px;
-      padding: 20px;
-      margin-bottom: 20px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-    }
-    h2 {
-      margin-top: 0;
-      color: #0366d6;
-    }
-    .calc-box {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    input[type="number"] {
-      padding: 8px 10px;
-      width: 100px;
-      border: 1px solid #ccc;
-      border-radius: 4px;
-      font-size: 16px;
-    }
-    button {
-      padding: 8px 14px;
-      background-color: #2ea44f;
-      color: white;
-      border: none;
-      border-radius: 4px;
-      cursor: pointer;
-      font-size: 15px;
-    }
-    button:hover {
-      background-color: #22863a;
-    }
-    #result {
-      margin-top: 15px;
-      font-size: 18px;
-      font-weight: bold;
-    }
-    ul {
-      padding-left: 20px;
-    }
-    footer {
-      text-align: center;
-      padding: 20px;
-      color: #666;
-      font-size: 14px;
-    }
+    body { font-family: Arial, sans-serif; background: #f4f6f9; margin: 0; color: #222; }
+    header { background: #1a202c; color: #fff; padding: 20px; text-align: center; }
+    .container { max-width: 850px; margin: 20px auto; padding: 0 15px; }
+    .card { background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 20px; }
+    h2 { color: #0056b3; margin-top: 0; }
+    input, select, button { padding: 10px; margin: 5px 5px 5px 0; border-radius: 5px; border: 1px solid #ccc; }
+    button { background: #28a745; color: white; border: none; cursor: pointer; font-weight: bold; }
+    button:hover { opacity: 0.9; }
+    .btn-danger { background: #dc3545; }
+    .btn-blue { background: #0056b3; }
+    table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+    th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+    th { background: #1a202c; color: white; }
   </style>
 </head>
 <body>
-  <header>
-    <h1>Student Management System</h1>
-    <p>Python & Git/GitHub Project | manisha-git-lab</p>
-  </header>
 
-  <div class="container">
-    <div class="card">
-      <h2>About This Project</h2>
-      <p>
-        A collaborative Python project built to practice Git and GitHub workflows,
-        including commits, branching, Pull Requests, and documentation.
-      </p>
-    </div>
+<header>
+  <h1>Collaborative Student Management System</h1>
+  <p>Dept. of CSE (ICB), AIET Moodbidri | Release v2.0</p>
+</header>
 
-    <div class="card">
-      <h2>Try the Modules</h2>
-      <div class="calc-box">
-        <input type="number" id="numA" value="20" />
-        <input type="number" id="numB" value="10" />
-        <button onclick="calculate('add')">Add (+)</button>
-        <button onclick="calculate('sub')">Subtract (-)</button>
-        <button onclick="calculate('mul')">Multiply (*)</button>
-      </div>
-      <div id="result">Result: —</div>
-    </div>
-
-    <div class="card">
-      <h2>Project Files</h2>
-      <ul>
-        <li><strong>addition.py</strong> – Addition module</li>
-        <li><strong>subtraction.py</strong> – Subtraction module</li>
-        <li><strong>multiplication.py</strong> – Multiplication module</li>
-        <li><strong>README.md</strong> – Project documentation</li>
-      </ul>
-    </div>
+<div class="container">
+  <!-- Section 1: Add Student Record -->
+  <div class="card">
+    <h2>Add Student Record</h2>
+    <input type="text" id="stuName" placeholder="Student Name (e.g., Manya)">
+    <input type="text" id="stuUsn" placeholder="USN (e.g., 4AL25IC026)">
+    <select id="stuStatus">
+      <option value="Present">Present</option>
+      <option value="Absent">Absent</option>
+    </select>
+    <button onclick="addStudent()">+ Add Student</button>
   </div>
 
-  <footer>
-    Hosted with GitHub Pages &bull; manisha-git-lab/student-management-git
-  </footer>
+  <!-- Section 2: Student Records & Attendance Table -->
+  <div class="card">
+    <h2>Student Directory & Attendance</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>USN</th>
+          <th>Attendance</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="studentTable"></tbody>
+    </table>
+  </div>
 
-  <script>
-    function calculate(op) {
-      const a = Number(document.getElementById('numA').value);
-      const b = Number(document.getElementById('numB').value);
-      let res = 0;
-      if (op === 'add') res = a + b;
-      if (op === 'sub') res = a - b;
-      if (op === 'mul') res = a * b;
-      document.getElementById('result').textContent = 'Result: ' + res;
-    }
-  </script>
+  <!-- Section 3: Your Existing Arithmetic Modules -->
+  <div class="card">
+    <h2>Arithmetic Utility Modules (v1.0)</h2>
+    <input type="number" id="num1" value="20">
+    <input type="number" id="num2" value="10">
+    <button onclick="calc('+')">Add (+)</button>
+    <button onclick="calc('-')">Subtract (-)</button>
+    <button onclick="calc('*')">Multiply (*)</button>
+    <p><strong>Result: <span id="calcResult">—</span></strong></p>
+  </div>
+</div>
+
+<script>
+  // Load saved students or start with your team from Slide 1
+  let students = JSON.parse(localStorage.getItem('aiet_students')) || [
+    { name: 'Manya', usn: '4AL25IC026', status: 'Present' },
+    { name: 'Kalpitha', usn: '4AL25IC018', status: 'Present' },
+    { name: 'Vidya', usn: '4AL25IC053', status: 'Present' },
+    { name: 'Manisha', usn: '4AL25IC024', status: 'Present' }
+  ];
+
+  function renderTable() {
+    const tbody = document.getElementById('studentTable');
+    tbody.innerHTML = '';
+    students.forEach((s, index) => {
+      tbody.innerHTML += `
+        <tr>
+          <td>${s.name}</td>
+          <td>${s.usn}</td>
+          <td><strong>${s.status}</strong></td>
+          <td>
+            <button class="btn-blue" onclick="toggleStatus(${index})">Toggle</button>
+            <button class="btn-danger" onclick="deleteStudent(${index})">Delete</button>
+          </td>
+        </tr>`;
+    });
+    localStorage.setItem('aiet_students', JSON.stringify(students));
+  }
+
+  function addStudent() {
+    const name = document.getElementById('stuName').value.trim();
+    const usn = document.getElementById('stuUsn').value.trim();
+    const status = document.getElementById('stuStatus').value;
+    if (!name || !usn) return alert('Please enter both Name and USN');
+    students.push({ name, usn, status });
+    document.getElementById('stuName').value = '';
+    document.getElementById('stuUsn').value = '';
+    renderTable();
+  }
+
+  function toggleStatus(index) {
+    students[index].status = students[index].status === 'Present' ? 'Absent' : 'Present';
+    renderTable();
+  }
+
+  function deleteStudent(index) {
+    students.splice(index, 1);
+    renderTable();
+  }
+
+  function calc(op) {
+    const a = parseFloat(document.getElementById('num1').value) || 0;
+    const b = parseFloat(document.getElementById('num2').value) || 0;
+    let res = op === '+' ? a + b : op === '-' ? a - b : a * b;
+    document.getElementById('calcResult').innerText = res;
+  }
+
+  renderTable();
+</script>
+
 </body>
 </html>
