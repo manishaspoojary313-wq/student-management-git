@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Students | AIET Student Management System</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f2f5; margin: 0; color: #222; }
+    nav { background: #0f172a; padding: 15px 25px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+    .brand { font-size: 1.2rem; font-weight: bold; color: #38bdf8; text-decoration: none; }
+    .nav-links a { color: #e2e8f0; text-decoration: none; padding: 8px 14px; border-radius: 5px; font-weight: 600; display: inline-block; }
+    .nav-links a:hover, .nav-links a.active { background: #0284c7; color: #fff; }
+    .container { max-width: 900px; margin: 25px auto; padding: 0 15px; }
+    .card { background: #fff; padding: 24px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); margin-bottom: 20px; }
+    input, select, button { padding: 10px; margin: 5px 8px 10px 0; border-radius: 6px; border: 1px solid #cbd5e1; }
+    button { background: #16a34a; color: #fff; border: none; cursor: pointer; font-weight: bold; }
+    .btn-blue { background: #0284c7; padding: 6px 10px; }
+    .btn-red { background: #dc2626; padding: 6px 10px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+    th, td { border-bottom: 1px solid #e2e8f0; padding: 12px 10px; text-align: left; }
+    th { background: #f1f5f9; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="brand">AIET Student Portal</a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="students.html" class="active">Students & Attendance</a>
+      <a href="modules.html">Modules (Python/JS)</a>
+      <a href="about.html">About & Team</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="card">
+      <h2>Add Student Record</h2>
+      <input type="text" id="stuName" placeholder="Full Name">
+      <input type="text" id="stuUsn" placeholder="USN (e.g., 4AL25IC026)">
+      <select id="stuStatus"><option value="Present">Present</option><option value="Absent">Absent</option></select>
+      <button onclick="addStudent()">+ Add Student</button>
+    </div>
+
+    <div class="card">
+      <h2>Student Directory & Attendance</h2>
+      <table>
+        <thead><tr><th>Name</th><th>USN</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody id="studentTable"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    var students = JSON.parse(localStorage.getItem('aiet_list')) || [
+      { name: 'Manya', usn: '4AL25IC026', status: 'Present' },
+      { name: 'Kalpitha', usn: '4AL25IC018', status: 'Present' },
+      { name: 'Vidya', usn: '4AL25IC053', status: 'Present' },
+      { name: 'Manisha', usn: '4AL25IC024', status: 'Present' }
+    ];
+    function render() {
+      var tb = document.getElementById('studentTable');
+      tb.innerHTML = '';
+      for (var i = 0; i < students.length; i++) {
+        var s = students[i];
+        var col = s.status === 'Present' ? '#16a34a' : '#dc2626';
+        tb.innerHTML += '<tr><td>' + s.name + '</td><td>' + s.usn + '</td><td style="color:' + col + ';font-weight:bold;">' + s.status + '</td><td><button class="btn-blue" onclick="toggle(' + i + ')">Switch</button> <button class="btn-red" onclick="del(' + i + ')">Delete</button></td></tr>';
+      }
+      localStorage.setItem('aiet_list', JSON.stringify(students));
+    }
+    function addStudent() {
+      var n = document.getElementById('stuName').value.trim();
+      var u = document.getElementById('stuUsn').value.trim();
+      var st = document.getElementById('stuStatus').value;
+      if (!n || !u) { alert('Enter Name and USN'); return; }
+      students.push({ name: n, usn: u, status: st });
+      document.getElementById('stuName').value = '';
+      document.getElementById('stuUsn').value = '';
+      render();
+    }
+    function toggle(i) { students[i].status = students[i].status === 'Present' ? 'Absent' : 'Present'; render(); }
+    function del(i) { students.splice(i, 1); render(); }
+    render();
+  </script>
+</body>
+</html>
